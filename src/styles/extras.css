@@ -1,0 +1,28 @@
+/* hero photo: adjustable soft edge (set from Admin) */
+.hero .hero__photo.is-blend { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade, 28%)); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade, 28%)); }
+.hero .hero__photo img { will-change: transform, filter; }
+
+/* livestream */
+.ls { padding: clamp(56px, 7vw, 96px) 0; }
+.ls__grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.ls__player .rvideo { box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
+.ls__poster { aspect-ratio: 16/9; border-radius: 14px; background: linear-gradient(135deg, #0d4a85, #07305a 60%, #11a9a6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 28px; color: #fff; }
+.ls__poster p { max-width: 34ch; opacity: .9; }
+.ls__info { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.ls__info h2 { color: #fff; font-family: var(--serif); font-style: italic; font-weight: 800; font-size: clamp(2rem, 3.6vw, 3rem); }
+.ls__info p { opacity: .9; }
+.ls__when { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.ls__badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; background: rgba(255, 255, 255, .14); }
+.ls__badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #9aa7b6; }
+.ls__badge--live { background: #d92d20; color: #fff; }
+.ls__badge--live::before { background: #fff; animation: livepulse 1.2s ease-in-out infinite; }
+.ls__badge--soon { background: var(--c-tertiary); color: #1d2a3a; } .ls__badge--soon::before { background: #1d2a3a; }
+@keyframes livepulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(1.5); } }
+.ls__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.ls .btn--outline-light { background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, .75); }
+.ls .btn--outline-light:hover { background: #fff; color: var(--c-primary); }
+.vchips { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 28px; }
+.vchips button { padding: 9px 20px; border-radius: 999px; border: 1.5px solid var(--c-ink); color: var(--c-ink); font-weight: 700; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.vchips button.is-active, .vchips button:hover { background: var(--c-ink); color: #fff; }
+.vcard__tag { position: absolute; left: 10px; top: 10px; background: #d92d20; color: #fff; font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+@media (max-width: 860px) { .ls__grid { grid-template-columns: 1fr; } }
